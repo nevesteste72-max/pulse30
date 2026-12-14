@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Pulse30 App — Apple Liquid Glass on Bars & Buttons ONLY (14/12/2026)
+   Applies exclusively inside the post-purchase app (:root[data-theme="tactical"]),
+   never to content cards (.p30-card, .p30-row, .p30-stat), never to the quiz
+   (.quiz-wrapper), and never to the light CRM (data-theme="light").
+   ========================================================================== */
+
+/* Keep content clear of the floating Liquid Glass tab bar */
+:root[data-theme="tactical"] body:has(#tabbar) #app {
+  padding-bottom: calc(108px + var(--sab, env(safe-area-inset-bottom, 0px)));
+}
+
+/* ----------------------------------------------------- 1. Tab Bar (Floating Glass Dock) -- */
+:root[data-theme="tactical"] #tabbar {
+  left: 12px;
+  right: 12px;
+  bottom: max(10px, var(--sab, env(safe-area-inset-bottom, 0px)));
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 7px 8px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(32, 40, 34, 0.56) 0%, rgba(12, 16, 13, 0.72) 100%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 42px rgba(0, 0, 0, 0.56);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 1000px) {
+  :root[data-theme="tactical"] #tabbar {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: 520px;
+    margin: 0;
+  }
+}
+
+:root[data-theme="tactical"] #tabbar button {
+  position: relative;
+  border-radius: 20px;
+  padding: 5px 4px !important;
+  transition: background 0.22s ease, color 0.18s ease, box-shadow 0.22s ease, transform 0.15s ease;
+}
+
+:root[data-theme="tactical"] #tabbar button:active {
+  transform: scale(0.94);
+}
+
+:root[data-theme="tactical"] #tabbar button.on {
+  color: #FF8A45;
+  background: linear-gradient(180deg, rgba(255, 132, 66, 0.22) 0%, rgba(255, 106, 31, 0.11) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 184, 0.40),
+    inset 0 -1px 0 rgba(255, 106, 31, 0.14),
+    0 4px 14px rgba(255, 106, 31, 0.18);
+}
+
+:root[data-theme="tactical"] #tabbar button.on::before {
+  display: none;
+}
+
+/* ----------------------------------------------------- 2. Other App Bars & Docks -- */
+:root[data-theme="tactical"] .p30-seg,
+:root[data-theme="tactical"] .prg .seg.prg-seg {
+  background: linear-gradient(180deg, rgba(28, 35, 30, 0.56) 0%, rgba(12, 16, 13, 0.68) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 8px 22px rgba(0, 0, 0, 0.30);
+}
+
+:root[data-theme="tactical"] .ses-dock {
+  background:
+    radial-gradient(90% 120% at 0% 50%, rgba(255, 106, 31, 0.16) 0%, rgba(255, 106, 31, 0) 60%),
+    linear-gradient(180deg, rgba(30, 38, 32, 0.64) 0%, rgba(12, 16, 13, 0.80) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 178, 128, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 46px rgba(0, 0, 0, 0.58),
+    0 0 40px rgba(255, 106, 31, 0.14);
+}
+
+:root[data-theme="tactical"] body:has(#tabbar) .ses-dock {
+  bottom: calc(96px + var(--sab, env(safe-area-inset-bottom, 0px)));
+}
+
+:root[data-theme="tactical"] .ses-live {
+  background: rgba(255, 106, 31, 0.16);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 150, 92, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 200, 0.30);
+}
+
+:root[data-theme="tactical"] .ses-live.is-paused {
+  background: rgba(255, 184, 0, 0.14);
+  border-color: rgba(255, 208, 96, 0.45);
+}
+
+/* ----------------------------------------------------- 3. Circular & Icon Buttons -- */
+:root[data-theme="tactical"] .p30-iconbtn,
+:root[data-theme="tactical"] .chal-day-nav-btn,
+:root[data-theme="tactical"] .chal-circle-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 8px 20px rgba(0, 0, 0, 0.30);
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+:root[data-theme="tactical"] .p30-iconbtn:active,
+:root[data-theme="tactical"] .chal-day-nav-btn:active,
+:root[data-theme="tactical"] .chal-circle-btn:active {
+  transform: scale(0.93);
+  border-color: rgba(255, 138, 69, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+:root[data-theme="tactical"] .ses-ib.is-acc {
+  background: linear-gradient(180deg, rgba(255, 132, 66, 0.26) 0%, rgba(255, 106, 31, 0.12) 100%);
+  border-color: rgba(255, 154, 96, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 200, 0.38),
+    0 8px 20px rgba(255, 106, 31, 0.18);
+}
+
+:root[data-theme="tactical"] .ses-ib.is-sand {
+  background: linear-gradient(180deg, rgba(220, 205, 162, 0.20) 0%, rgba(142, 156, 106, 0.10) 100%);
+  border-color: rgba(220, 205, 162, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.30),
+    0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+/* Floating AI Coach Sphere */
+:root[data-theme="tactical"] .chal-floating-bot-btn {
+  background: linear-gradient(180deg, rgba(255, 152, 92, 0.92) 0%, rgba(255, 106, 31, 0.84) 55%, rgba(226, 78, 10, 0.92) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1.5px solid rgba(255, 224, 198, 0.58);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -2px 0 rgba(120, 35, 0, 0.32),
+    0 0 0 5px rgba(255, 106, 31, 0.16),
+    0 12px 28px rgba(255, 106, 31, 0.45);
+}
+
+/* ----------------------------------------------------- 4. Primary CTA Buttons (Orange Liquid Glass) -- */
+:root[data-theme="tactical"] .p30-cta,
+:root[data-theme="tactical"] .chal-start-btn,
+:root[data-theme="tactical"] .btn.primary,
+:root[data-theme="tactical"] .btn-gate-cta,
+:root[data-theme="tactical"] .prg-btn.is-acc,
+:root[data-theme="tactical"] .ses-dock-btn.is-main,
+:root[data-theme="tactical"] .p30-seg button.on,
+:root[data-theme="tactical"] .prg .seg.prg-seg .seg-sel {
+  background: linear-gradient(180deg, rgba(255, 148, 86, 0.92) 0%, rgba(255, 106, 31, 0.85) 54%, rgba(224, 76, 10, 0.92) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid rgba(255, 222, 196, 0.42);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(120, 35, 0, 0.34),
+    0 12px 28px rgba(255, 106, 31, 0.32);
+}
+
+:root[data-theme="tactical"] .p30-cta:active,
+:root[data-theme="tactical"] .chal-start-btn:active,
+:root[data-theme="tactical"] .btn.primary:active,
+:root[data-theme="tactical"] .btn-gate-cta:active,
+:root[data-theme="tactical"] .prg-btn.is-acc:active,
+:root[data-theme="tactical"] .ses-dock-btn.is-main:active {
+  transform: scale(0.975);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.40),
+    0 6px 18px rgba(255, 106, 31, 0.36);
+}
+
+/* ----------------------------------------------------- 5. Secondary & Action Buttons (Frosted Dark Glass) -- */
+:root[data-theme="tactical"] .prg-btn:not(.is-acc),
+:root[data-theme="tactical"] .prg-toggle,
+:root[data-theme="tactical"] .ses-dock-btn:not(.is-main),
+:root[data-theme="tactical"] .btn:not(.primary),
+:root[data-theme="tactical"] .btn-cancel-sub,
+:root[data-theme="tactical"] .btn-workout-ai-coach-mini {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 6px 16px rgba(0, 0, 0, 0.26);
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+:root[data-theme="tactical"] .prg-btn:not(.is-acc):active,
+:root[data-theme="tactical"] .prg-toggle:active,
+:root[data-theme="tactical"] .ses-dock-btn:not(.is-main):active,
+:root[data-theme="tactical"] .btn:not(.primary):active,
+:root[data-theme="tactical"] .btn-cancel-sub:active {
+  transform: scale(0.96);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
+}
+
+:root[data-theme="tactical"] .prg-toggle.on {
+  background: linear-gradient(180deg, rgba(255, 132, 66, 0.24) 0%, rgba(255, 106, 31, 0.12) 100%);
+  border-color: rgba(255, 138, 69, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 214, 184, 0.36), 0 6px 16px rgba(255, 106, 31, 0.20);
+}
+
+/* ----------------------------------------------------- 6. Fallback when backdrop-filter is unsupported -- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="tactical"] #tabbar,
+  :root[data-theme="tactical"] .ses-dock,
+  :root[data-theme="tactical"] .p30-seg,
+  :root[data-theme="tactical"] .prg .seg.prg-seg {
+    background: #121613 !important;
+  }
+  :root[data-theme="tactical"] .p30-iconbtn,
+  :root[data-theme="tactical"] .chal-day-nav-btn,
+  :root[data-theme="tactical"] .chal-circle-btn,
+  :root[data-theme="tactical"] .prg-btn:not(.is-acc),
+  :root[data-theme="tactical"] .prg-toggle,
+  :root[data-theme="tactical"] .ses-dock-btn:not(.is-main),
+  :root[data-theme="tactical"] .btn:not(.primary) {
+    background: #1A201B !important;
+  }
+}

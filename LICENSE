@@ -1,0 +1,10 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+This software is based on openGym (https://gitlab.com/DuarteSantos8/opengym)
+and modified for Pulse30 (https://pulse30.lusora.store) under the terms of
+the GNU Affero General Public License v3.0 (https://www.gnu.org/licenses/agpl-3.0.txt).

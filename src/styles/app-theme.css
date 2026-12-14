@@ -1,0 +1,1986 @@
+/* ==========================================================================
+   Pulse30 app (after purchase) — "Tactical" dark theme (13/12/2026)
+   Same palette as the quiz (styles/quiz-theme.css): charcoal surfaces with an
+   olive tint, energy orange for action, green only for good numbers, sand for
+   secondary marks, condensed poster headlines.
+   Active when <html data-theme="tactical"> (set in App.jsx). The CRM keeps
+   data-theme="light", so none of this touches it.
+   The middle part is generated from index.css: every rule that hard-codes a
+   light colour gets its dark twin here, wrapped in :where() so specificity is
+   unchanged and this file wins only by load order (index.css < this < quiz).
+   ========================================================================== */
+
+:root[data-theme="tactical"],
+:root[data-theme="tactical"][data-accent] {
+  color-scheme: dark;
+  --bg: #0A0D0B;
+  --bg-el: #0F1310;
+  --surface: #141915;
+  --surface-2: #1A201B;
+  --surface-3: #242B25;
+  --label: #F3F5EF;
+  --label-2: #CDD4C9;
+  --label-3: #A0A99E;
+  --label-4: #737D71;
+  --border: rgba(232, 240, 226, 0.1);
+  --border-focus: rgba(232, 240, 226, 0.26);
+  --sep: rgba(232, 240, 226, 0.08);
+  --sep-op: rgba(232, 240, 226, 0.1);
+  /* secondary hues: olive / bronze mid-tones, readable as text and as icon tiles with a white glyph */
+  --blue: #7D8B57; --indigo: #6E7B50; --teal: #5E7A5C; --purple: #8C7650; --pink: #C8663A;
+  --green: #3DDC97; --mint: #3DDC97; --red: #FF5C4D; --orange: #FF6A1F; --yellow: #FFB800;
+  --brown: #A9481A; --grey: #A0A99E;
+  --acc: #FF6A1F;
+  --acc-2: #FF8A45;
+  --on-acc: #1A0C03;
+  --acc-soft: rgba(255, 106, 31, 0.13);
+  --acc-line: rgba(255, 106, 31, 0.45);
+  --green-soft: rgba(61, 220, 151, 0.12);
+  --green-line: rgba(61, 220, 151, 0.38);
+  --orange-soft: rgba(255, 106, 31, 0.13);
+  --orange-line: rgba(255, 106, 31, 0.42);
+  --red-soft: rgba(255, 92, 77, 0.12);
+  --red-line: rgba(255, 92, 77, 0.42);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 22px rgba(0, 0, 0, 0.34);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.62);
+  --shadow-btn: 0 8px 22px rgba(255, 106, 31, 0.28);
+  --p30-ink: #F3F5EF;
+  --p30-forest: #FF8A45;
+  --p30-emerald: #FF6A1F;
+  --p30-mint: rgba(255, 106, 31, 0.13);
+  --p30-muted: #A0A99E;
+  --btn-grad: linear-gradient(180deg, #FF8442 0%, #FF6A1F 52%, #F0560D 100%);
+}
+
+/* ------------------------------------------------ generated from index.css -- */
+/* index.css:279 */
+:where(:root[data-theme="tactical"]) .lrow-i {
+  color: #FFFFFF;
+}
+/* index.css:371 */
+:where(:root[data-theme="tactical"]) #tabbar button.start.rec .cir {
+  color: #FFFFFF;
+}
+/* index.css:421 */
+:where(:root[data-theme="tactical"]) .thumb {
+  background: #EEF0EA;
+}
+/* index.css:495 */
+:where(:root[data-theme="tactical"]) .sw .knob {
+  background: #F3F5EF;
+}
+/* index.css:579 */
+:where(:root[data-theme="tactical"]) .sld-knob {
+  background: #F3F5EF;
+}
+/* index.css:607 */
+:where(:root[data-theme="tactical"]) .exmedia {
+  background: #EEF0EA;
+}
+/* index.css:609 */
+:where(:root[data-theme="tactical"]) .exmedia .gifhint,
+:where(:root[data-theme="tactical"]) .exmedia .giftoggle {
+  color: #FFFFFF;
+}
+/* index.css:911 */
+:where(:root[data-theme="tactical"]) .pr {
+  background: rgba(142, 156, 106, 0.18);
+  color: #DCCDA2;
+  border: 1px solid rgba(220, 205, 162, 0.25);
+}
+/* index.css:1373 */
+:where(:root[data-theme="tactical"]) .live-pill {
+  background: #FF5C4D;
+  color: #FFFFFF;
+}
+/* index.css:1497 */
+:where(:root[data-theme="tactical"]) .spinner-ring {
+  border-top-color: #DCCDA2;
+}
+/* index.css:1592 */
+:where(:root[data-theme="tactical"]) .proj-tag {
+  color: #DCCDA2;
+}
+/* index.css:1734 */
+:where(:root[data-theme="tactical"]) .urgency-timer {
+  color: #FFFFFF;
+}
+/* index.css:1959 */
+:where(:root[data-theme="tactical"]) .client-subscription-bar.unpaid {
+  border-color: #FFB800;
+  background: #2E2A13;
+}
+/* index.css:1963 */
+:where(:root[data-theme="tactical"]) .client-subscription-bar.unpaid .sub-pulse-dot {
+  background: #FF6A1F;
+}
+/* index.css:1966 */
+:where(:root[data-theme="tactical"]) .client-subscription-bar.expired {
+  border-color: #FF5C4D;
+  background: #33221C;
+}
+/* index.css:1970 */
+:where(:root[data-theme="tactical"]) .client-subscription-bar.expired .sub-pulse-dot {
+  background: #FF5C4D;
+}
+/* index.css:2282 */
+:where(:root[data-theme="tactical"]) .btn-workout-ai-coach-mini {
+  background: linear-gradient(135deg, #332416 0%, #332416 100%);
+  border: 1.5px solid #FF8A45;
+  box-shadow: 0 1px 4px rgba(255, 106, 31, 0.195);
+}
+/* index.css:2296 */
+:where(:root[data-theme="tactical"]) .btn-workout-ai-coach-mini:active {
+  box-shadow: 0 0 8px rgba(255, 106, 31, 0.39);
+}
+/* index.css:2576 */
+:where(:root[data-theme="tactical"]) .chal-circle-btn {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #F3F5EF;
+}
+/* index.css:2592 */
+:where(:root[data-theme="tactical"]) .chal-circle-btn:active {
+  background: #1A201B;
+}
+/* index.css:2613 */
+:where(:root[data-theme="tactical"]) .chal-day-nav-btn {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #F3F5EF;
+}
+/* index.css:2629 */
+:where(:root[data-theme="tactical"]) .chal-day-nav-btn:hover:not(:disabled) {
+  background: #1A201B;
+  border-color: rgba(232, 240, 226, 0.14);
+}
+/* index.css:2643 */
+:where(:root[data-theme="tactical"]) .chal-header-day-text {
+  color: #F3F5EF;
+}
+/* index.css:2675 */
+:where(:root[data-theme="tactical"]) .chal-week-pill-inner {
+  background: #FF8A45;
+}
+/* index.css:2684 */
+:where(:root[data-theme="tactical"]) .chal-week-pill.active .chal-week-pill-inner {
+  background: #FF6A1F;
+  box-shadow: 0 2px 6px rgba(255, 106, 31, 0.455);
+}
+/* index.css:2692 */
+:where(:root[data-theme="tactical"]) .chal-hero-mint-card {
+  background: linear-gradient(135deg, #332416 0%, #332416 100%);
+  box-shadow: 0 4px 20px rgba(255, 106, 31, 0.104);
+  border: 1px solid rgba(255, 138, 69, 0.6);
+}
+/* index.css:2715 */
+:where(:root[data-theme="tactical"]) .chal-hero-tag {
+  color: #FF8A45;
+}
+/* index.css:2724 */
+:where(:root[data-theme="tactical"]) .chal-hero-title {
+  color: #F3F5EF;
+}
+/* index.css:2734 */
+:where(:root[data-theme="tactical"]) .chal-hero-meta {
+  color: #FF8A45;
+}
+/* index.css:2750 */
+:where(:root[data-theme="tactical"]) .chal-hero-meta-sep {
+  color: #737D71;
+}
+/* index.css:2762 */
+:where(:root[data-theme="tactical"]) .chal-hero-avatar-wrap {
+  box-shadow: 0 8px 24px rgba(255, 106, 31, 0.156);
+}
+/* index.css:2787 */
+:where(:root[data-theme="tactical"]) .chal-start-btn {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  box-shadow: 0 6px 20px rgba(255, 106, 31, 0.455);
+}
+/* index.css:2808 */
+:where(:root[data-theme="tactical"]) .chal-start-btn:hover {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  box-shadow: 0 8px 24px rgba(255, 106, 31, 0.5);
+}
+/* index.css:2812 */
+:where(:root[data-theme="tactical"]) .chal-start-btn:active {
+  box-shadow: 0 3px 10px rgba(255, 106, 31, 0.39);
+}
+/* index.css:2818 */
+:where(:root[data-theme="tactical"]) .chal-zonas-card {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:2835 */
+:where(:root[data-theme="tactical"]) .chal-zonas-title {
+  color: #F3F5EF;
+}
+/* index.css:2870 */
+:where(:root[data-theme="tactical"]) .chal-zonas-bodymap-wrap .bm-sil {
+  fill: #242B25 !important;
+  stroke: #141915 !important;
+}
+/* index.css:2876 */
+:where(:root[data-theme="tactical"]) .chal-zonas-bodymap-wrap .bm-m {
+  fill: #242B25 !important;
+  stroke: #141915 !important;
+}
+/* index.css:2883 */
+:where(:root[data-theme="tactical"]) .chal-zonas-bodymap-wrap .bm-m.l1 {
+  fill: #FF8A45 !important;
+}
+/* index.css:2886 */
+:where(:root[data-theme="tactical"]) .chal-zonas-bodymap-wrap .bm-m.l2 {
+  fill: #FF8A45 !important;
+}
+/* index.css:2889 */
+:where(:root[data-theme="tactical"]) .chal-zonas-bodymap-wrap .bm-m.l3 {
+  fill: #FF8A45 !important;
+}
+/* index.css:2892 */
+:where(:root[data-theme="tactical"]) .chal-zonas-bodymap-wrap .bm-m.l4 {
+  fill: #FF6A1F !important;
+}
+/* index.css:2903 */
+:where(:root[data-theme="tactical"]) .chal-muscle-chip {
+  background: #332416;
+  border: 1px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:2914 */
+:where(:root[data-theme="tactical"]) .chal-settings-modal-overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+/* index.css:2926 */
+:where(:root[data-theme="tactical"]) .chal-settings-modal-card {
+  background: #141915;
+}
+/* index.css:2952 */
+:where(:root[data-theme="tactical"]) .chal-settings-title {
+  color: #F3F5EF;
+}
+/* index.css:2966 */
+:where(:root[data-theme="tactical"]) .chal-gender-card-btn {
+  background: #1A201B;
+  border: 2px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:2979 */
+:where(:root[data-theme="tactical"]) .chal-gender-card-btn.selected {
+  border-color: #FF6A1F;
+  background: #332416;
+}
+/* index.css:2987 */
+:where(:root[data-theme="tactical"]) .chal-settings-action-btn {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #F3F5EF;
+}
+/* index.css:3004 */
+:where(:root[data-theme="tactical"]) .chal-settings-action-btn:hover {
+  background: #1A201B;
+}
+/* index.css:3092 */
+:where(:root[data-theme="tactical"]) .diag-pill {
+  background: #8E9C6A;
+  color: #FFFFFF;
+}
+/* index.css:3175 */
+:where(:root[data-theme="tactical"]) .comp-col.new {
+  background: linear-gradient(180deg, rgba(142, 156, 106, 0.18), #242B25);
+  border: 2px solid #DCCDA2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.325);
+}
+/* index.css:3188 */
+:where(:root[data-theme="tactical"]) .comp-badge-highlight {
+  color: #DCCDA2;
+}
+/* index.css:3267 */
+:where(:root[data-theme="tactical"]) .accent-blue {
+  color: #DCCDA2 !important;
+}
+/* index.css:3271 */
+:where(:root[data-theme="tactical"]) .live-dot {
+  background: #8E9C6A;
+}
+/* index.css:3715 */
+:where(:root[data-theme="tactical"]) .roadmap-focus-btn.active {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.455);
+}
+/* index.css:3722 */
+:where(:root[data-theme="tactical"]) .roadmap-focus-btn.active svg {
+  stroke: #141915 !important;
+}
+/* index.css:3743 */
+:where(:root[data-theme="tactical"]) .card-svg-circle {
+  background: #332416 !important;
+}
+/* index.css:4000 */
+:where(:root[data-theme="tactical"]) .imc-scale-seg.normal {
+  background: #FF6A1F;
+}
+/* index.css:4001 */
+:where(:root[data-theme="tactical"]) .imc-scale-seg.over {
+  background: #FF6A1F;
+}
+/* index.css:4002 */
+:where(:root[data-theme="tactical"]) .imc-scale-seg.obese {
+  background: #FF5C4D;
+}
+/* index.css:4141 */
+:where(:root[data-theme="tactical"]) .selected .opt-check {
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+/* index.css:4192 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-sil {
+  fill: #242B25 !important;
+}
+/* index.css:4196 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-v path {
+  stroke: rgba(232, 240, 226, 0.14) !important;
+}
+/* index.css:4202 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m {
+  fill: #1A201B !important;
+}
+/* index.css:4210 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l1 {
+  fill: #FF8A45 !important;
+}
+/* index.css:4214 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l2 {
+  fill: #FF8A45 !important;
+}
+/* index.css:4218 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l3 {
+  fill: #FF8A45 !important;
+}
+/* index.css:4222 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l4 {
+  fill: #FF6A1F !important;
+}
+/* index.css:4226 */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.sel {
+  stroke: #FF6A1F !important;
+  fill: #FF6A1F !important;
+}
+/* index.css:4441 */
+:where(:root[data-theme="tactical"]) .gif-tag-reps {
+  background: rgba(0, 0, 0, 0.75);
+}
+/* index.css:4718 */
+:where(:root[data-theme="tactical"]) .rev-stars {
+  color: #FF6A1F;
+}
+/* index.css:4983 */
+:where(:root[data-theme="tactical"]) .metric-header {
+  color: #A0A99E;
+}
+/* index.css:4994 */
+:where(:root[data-theme="tactical"]) .metric-icon {
+  color: #A0A99E;
+}
+/* index.css:4998 */
+:where(:root[data-theme="tactical"]) .metric-value {
+  color: #F3F5EF;
+}
+/* index.css:5005 */
+:where(:root[data-theme="tactical"]) .metric-value small {
+  color: #A0A99E;
+}
+/* index.css:5012 */
+:where(:root[data-theme="tactical"]) .metric-meta {
+  color: #A0A99E;
+}
+/* index.css:5062 */
+:where(:root[data-theme="tactical"]) .btn-clear-search {
+  color: #737D71;
+}
+/* index.css:5078 */
+:where(:root[data-theme="tactical"]) .chip-btn {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #A0A99E;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.128);
+}
+/* index.css:5091 */
+:where(:root[data-theme="tactical"]) .chip-btn:hover {
+  background: #1A201B;
+  color: #F3F5EF;
+  border-color: rgba(232, 240, 226, 0.14);
+}
+/* index.css:5097 */
+:where(:root[data-theme="tactical"]) .chip-btn.active {
+  background: #FF6A1F;
+  border-color: #FF6A1F;
+  box-shadow: 0 2px 8px rgba(255, 106, 31, 0.416);
+}
+/* index.css:5104 */
+:where(:root[data-theme="tactical"]) .chip-btn.chip-warning.active {
+  background: #FF6A1F;
+  border-color: #FF6A1F;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.416);
+}
+/* index.css:5205 */
+:where(:root[data-theme="tactical"]) .client-avatar {
+  background: #332416;
+  border: 1px solid #FF8A45;
+  color: #FF6A1F;
+}
+/* index.css:5220 */
+:where(:root[data-theme="tactical"]) .client-name {
+  color: #F3F5EF;
+}
+/* index.css:5234 */
+:where(:root[data-theme="tactical"]) .contact-item {
+  color: #A0A99E;
+}
+/* index.css:5254 */
+:where(:root[data-theme="tactical"]) .badge-pill.trial {
+  background: #332416;
+  color: #FF6A1F;
+  border: 1px solid #FF8A45;
+}
+/* index.css:5260 */
+:where(:root[data-theme="tactical"]) .pulse-dot-green {
+  background: #FF6A1F;
+  box-shadow: 0 0 6px rgba(255, 106, 31, 0.5);
+}
+/* index.css:5268 */
+:where(:root[data-theme="tactical"]) .badge-pill.subscribed {
+  background: rgba(255, 106, 31, 0.12);
+  color: #FF6A1F;
+  border: 1px solid rgba(255, 106, 31, 0.3);
+}
+/* index.css:5274 */
+:where(:root[data-theme="tactical"]) .badge-pill.unpaid {
+  background: rgba(255, 106, 31, 0.12);
+  color: #FF6A1F;
+  border: 1px solid rgba(255, 106, 31, 0.3);
+}
+/* index.css:5280 */
+:where(:root[data-theme="tactical"]) .badge-pill.cancelled {
+  background: rgba(255, 92, 77, 0.12);
+  color: #FFB4AA;
+  border: 1px solid rgba(255, 92, 77, 0.3);
+}
+/* index.css:5287 */
+:where(:root[data-theme="tactical"]) .client-details-grid {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:5308 */
+:where(:root[data-theme="tactical"]) .detail-item .label {
+  color: #A0A99E;
+}
+/* index.css:5315 */
+:where(:root[data-theme="tactical"]) .detail-item .value {
+  color: #F3F5EF;
+}
+/* index.css:5321 */
+:where(:root[data-theme="tactical"]) .client-notes-box {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #A0A99E;
+}
+/* index.css:5332 */
+:where(:root[data-theme="tactical"]) .client-action-bar {
+  border-top: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:5354 */
+:where(:root[data-theme="tactical"]) .btn-whatsapp {
+  background: #FF6A1F;
+  box-shadow: 0 2px 10px rgba(255, 106, 31, 0.455);
+}
+/* index.css:5360 */
+:where(:root[data-theme="tactical"]) .btn-whatsapp:hover {
+  background: #FF6A1F;
+}
+/* index.css:5364 */
+:where(:root[data-theme="tactical"]) .btn-grant {
+  background: #FF6A1F;
+}
+/* index.css:5369 */
+:where(:root[data-theme="tactical"]) .btn-grant:hover {
+  background: #FF6A1F;
+}
+/* index.css:5373 */
+:where(:root[data-theme="tactical"]) .btn-revoke {
+  background: #33221C;
+  color: #FFB4AA;
+  border: 1px solid rgba(255, 92, 77, 0.42);
+}
+/* index.css:5379 */
+:where(:root[data-theme="tactical"]) .btn-revoke:hover {
+  background: #33221C;
+}
+/* index.css:5383 */
+:where(:root[data-theme="tactical"]) .btn-plan-toggle {
+  background: #1A201B;
+  color: #CDD4C9;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:5389 */
+:where(:root[data-theme="tactical"]) .btn-plan-toggle:hover {
+  background: #242B25;
+  color: #F3F5EF;
+}
+/* index.css:5394 */
+:where(:root[data-theme="tactical"]) .btn-delete {
+  color: #A0A99E;
+}
+/* index.css:5401 */
+:where(:root[data-theme="tactical"]) .btn-delete:hover {
+  color: #FFB4AA;
+}
+/* index.css:5445 */
+:where(:root[data-theme="tactical"]) .modal-title-wrap h3 {
+  color: #F3F5EF;
+}
+/* index.css:5452 */
+:where(:root[data-theme="tactical"]) .btn-modal-close {
+  color: #A0A99E;
+}
+/* index.css:5461 */
+:where(:root[data-theme="tactical"]) .btn-modal-close:hover {
+  color: #F3F5EF;
+}
+/* index.css:5525 */
+:where(:root[data-theme="tactical"]) .template-chip {
+  background: #1A201B;
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:5538 */
+:where(:root[data-theme="tactical"]) .template-chip:hover {
+  border-color: rgba(232, 240, 226, 0.14);
+  background: #1A201B;
+}
+/* index.css:5543 */
+:where(:root[data-theme="tactical"]) .template-chip.active {
+  border-color: #FF6A1F;
+  background: #332416;
+}
+/* index.css:5548 */
+:where(:root[data-theme="tactical"]) .template-chip span {
+  color: #F3F5EF;
+}
+/* index.css:5555 */
+:where(:root[data-theme="tactical"]) .template-chip small {
+  color: #FF6A1F;
+}
+/* index.css:5571 */
+:where(:root[data-theme="tactical"]) .btn-modal-primary {
+  background: #FF6A1F;
+  box-shadow: 0 4px 12px rgba(255, 106, 31, 0.416);
+}
+/* index.css:5583 */
+:where(:root[data-theme="tactical"]) .btn-modal-primary.btn-wa {
+  background: #FF6A1F;
+}
+/* index.css:5590 */
+:where(:root[data-theme="tactical"]) .btn-modal-primary.btn-wa:hover {
+  background: #FF6A1F;
+}
+/* index.css:5594 */
+:where(:root[data-theme="tactical"]) .btn-modal-secondary {
+  background: #1A201B;
+  color: #CDD4C9;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:5608 */
+:where(:root[data-theme="tactical"]) .btn-modal-secondary:hover {
+  background: #242B25;
+  color: #F3F5EF;
+}
+/* index.css:5778 */
+:where(:root[data-theme="tactical"]) .checkout-input-field:focus {
+  border-color: #DCCDA2;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.26);
+}
+/* index.css:5783 */
+:where(:root[data-theme="tactical"]) .checkout-input-field::placeholder {
+  color: #A0A99E;
+}
+/* index.css:5787 */
+:where(:root[data-theme="tactical"]) .rev-avatar-badge {
+  background: linear-gradient(135deg, #242B25, #3C453D);
+}
+/* index.css:5809 */
+:where(:root[data-theme="tactical"]) .rev-verified-tag {
+  color: #DCCDA2;
+}
+/* index.css:5820 */
+:where(:root[data-theme="tactical"]) .coach-mockup-backdrop {
+  background: #1A201B;
+}
+/* index.css:5834 */
+:where(:root[data-theme="tactical"]) .coach-mockup-sheet {
+  background: #1A201B;
+}
+/* index.css:5867 */
+:where(:root[data-theme="tactical"]) .coach-pulse-circle {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+  box-shadow: 0 2px 6px rgba(255, 106, 31, 0.156);
+}
+/* index.css:5893 */
+:where(:root[data-theme="tactical"]) .coach-header-title {
+  color: #F3F5EF;
+}
+/* index.css:5904 */
+:where(:root[data-theme="tactical"]) .coach-gemini-pill {
+  background: #332416;
+  border: 1px solid rgba(255, 106, 31, 0.45);
+  color: #FF6A1F;
+}
+/* index.css:5918 */
+:where(:root[data-theme="tactical"]) .coach-gemini-dot {
+  background: #FF6A1F;
+  box-shadow: 0 0 0 2px rgba(255, 106, 31, 0.26);
+}
+/* index.css:5926 */
+:where(:root[data-theme="tactical"]) .coach-header-subtitle {
+  color: #A0A99E;
+}
+/* index.css:5940 */
+:where(:root[data-theme="tactical"]) .coach-settings-btn {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #CDD4C9;
+}
+/* index.css:5956 */
+:where(:root[data-theme="tactical"]) .coach-settings-btn:hover {
+  background: #1A201B;
+  color: #F3F5EF;
+  border-color: rgba(232, 240, 226, 0.14);
+}
+/* index.css:5966 */
+:where(:root[data-theme="tactical"]) .coach-context-bar-card {
+  background: #332416;
+  border: 1px solid rgba(255, 106, 31, 0.45);
+  box-shadow: 0 1px 3px rgba(255, 106, 31, 0.052);
+}
+/* index.css:5978 */
+:where(:root[data-theme="tactical"]) .coach-context-item {
+  color: #FF8A45;
+}
+/* index.css:5988 */
+:where(:root[data-theme="tactical"]) .coach-context-divider {
+  background: #332416;
+}
+/* index.css:5994 */
+:where(:root[data-theme="tactical"]) .coach-context-text {
+  color: #FF8A45;
+}
+/* index.css:6000 */
+:where(:root[data-theme="tactical"]) .coach-mockup-feed {
+  scrollbar-color: #737D71 transparent;
+}
+/* index.css:6014 */
+:where(:root[data-theme="tactical"]) .coach-user-bubble {
+  background: #FF6A1F;
+  box-shadow: 0 2px 6px rgba(255, 106, 31, 0.325);
+}
+/* index.css:6027 */
+:where(:root[data-theme="tactical"]) .coach-mockup-card {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6038 */
+:where(:root[data-theme="tactical"]) .coach-card-title {
+  color: #F3F5EF;
+}
+/* index.css:6053 */
+:where(:root[data-theme="tactical"]) .coach-card-para {
+  color: #F3F5EF;
+}
+/* index.css:6065 */
+:where(:root[data-theme="tactical"]) .coach-mockup-speak-btn {
+  background: #332416;
+  color: #FF6A1F;
+  box-shadow: 0 1px 3px rgba(255, 106, 31, 0.104);
+}
+/* index.css:6081 */
+:where(:root[data-theme="tactical"]) .coach-mockup-speak-btn:hover {
+  background: #332416;
+}
+/* index.css:6090 */
+:where(:root[data-theme="tactical"]) .coach-mockup-speak-btn.active {
+  background: #2E2A13;
+  color: #FF6A1F;
+  border: 1px solid #FFB800;
+}
+/* index.css:6109 */
+:where(:root[data-theme="tactical"]) .coach-shortcuts-title {
+  color: #F3F5EF;
+}
+/* index.css:6129 */
+:where(:root[data-theme="tactical"]) .coach-shortcut-btn {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6143 */
+:where(:root[data-theme="tactical"]) .coach-shortcut-btn:hover {
+  background: #332416;
+  border-color: #FF6A1F;
+}
+/* index.css:6153 */
+:where(:root[data-theme="tactical"]) .coach-shortcut-icon {
+  color: #FF6A1F;
+}
+/* index.css:6161 */
+:where(:root[data-theme="tactical"]) .coach-shortcut-text {
+  color: #F3F5EF;
+}
+/* index.css:6176 */
+:where(:root[data-theme="tactical"]) .coach-mockup-mic-btn {
+  background: #242B25;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6191 */
+:where(:root[data-theme="tactical"]) .coach-mockup-mic-btn:hover {
+  background: #242B25;
+}
+/* index.css:6199 */
+:where(:root[data-theme="tactical"]) .coach-mockup-mic-btn.listening {
+  background: #33221C !important;
+  border-color: #FF5C4D !important;
+  box-shadow: 0 0 0 3px rgba(255, 92, 77, 0.325);
+}
+/* index.css:6205 */
+:where(:root[data-theme="tactical"]) .coach-mockup-input-box {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6217 */
+:where(:root[data-theme="tactical"]) .coach-mockup-input-box:focus-within {
+  border-color: #FF6A1F;
+  background: #141915;
+}
+/* index.css:6222 */
+:where(:root[data-theme="tactical"]) .coach-input-tag {
+  color: #F3F5EF;
+}
+/* index.css:6233 */
+:where(:root[data-theme="tactical"]) .coach-input-tag::placeholder {
+  color: #737D71;
+}
+/* index.css:6237 */
+:where(:root[data-theme="tactical"]) .coach-mockup-send-btn {
+  background: #FF6A1F;
+  box-shadow: 0 4px 12px rgba(255, 106, 31, 0.455);
+}
+/* index.css:6253 */
+:where(:root[data-theme="tactical"]) .coach-mockup-send-btn:hover:not(:disabled) {
+  background: #FF6A1F;
+}
+/* index.css:6268 */
+:where(:root[data-theme="tactical"]) .coach-mic-pulse-ring {
+  border: 2px solid #FF5C4D;
+}
+/* index.css:6282 */
+:where(:root[data-theme="tactical"]) .coach-settings-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+/* index.css:6295 */
+:where(:root[data-theme="tactical"]) .coach-settings-dialog {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6308 */
+:where(:root[data-theme="tactical"]) .coach-settings-dialog-header {
+  border-bottom: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6316 */
+:where(:root[data-theme="tactical"]) .coach-settings-tabs {
+  background: #1A201B;
+  border-bottom: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6323 */
+:where(:root[data-theme="tactical"]) .coach-settings-tab {
+  color: #A0A99E;
+}
+/* index.css:6338 */
+:where(:root[data-theme="tactical"]) .coach-settings-tab.active {
+  background: #141915;
+  color: #FF6A1F;
+  border-bottom: 2px solid #FF6A1F;
+}
+/* index.css:6354 */
+:where(:root[data-theme="tactical"]) .coach-form-label {
+  color: #CDD4C9;
+}
+/* index.css:6362 */
+:where(:root[data-theme="tactical"]) .coach-form-input,
+:where(:root[data-theme="tactical"]) .coach-form-select,
+:where(:root[data-theme="tactical"]) .coach-form-textarea {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #F3F5EF;
+}
+/* index.css:6377 */
+:where(:root[data-theme="tactical"]) .coach-form-input:focus,
+:where(:root[data-theme="tactical"]) .coach-form-select:focus,
+:where(:root[data-theme="tactical"]) .coach-form-textarea:focus {
+  border-color: #FF6A1F;
+  background: #141915;
+}
+/* index.css:6390 */
+:where(:root[data-theme="tactical"]) .coach-icon-opt {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6403 */
+:where(:root[data-theme="tactical"]) .coach-icon-opt.selected {
+  background: #332416;
+  border-color: #FF6A1F;
+  box-shadow: 0 0 0 2px rgba(255, 106, 31, 0.26);
+}
+/* index.css:6409 */
+:where(:root[data-theme="tactical"]) .coach-primary-btn {
+  background: #FF6A1F;
+  box-shadow: 0 2px 6px rgba(255, 106, 31, 0.325);
+}
+/* index.css:6427 */
+:where(:root[data-theme="tactical"]) .coach-primary-btn:hover {
+  background: #FF6A1F;
+}
+/* index.css:6437 */
+:where(:root[data-theme="tactical"]) .coach-manage-item {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6447 */
+:where(:root[data-theme="tactical"]) .coach-manage-icon {
+  background: #332416;
+  border: 1px solid rgba(255, 106, 31, 0.45);
+}
+/* index.css:6471 */
+:where(:root[data-theme="tactical"]) .coach-delete-btn:hover {
+  background: #33221C;
+}
+/* index.css:6481 */
+:where(:root[data-theme="tactical"]) .coach-suggestion-card {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6491 */
+:where(:root[data-theme="tactical"]) .coach-add-sug-btn {
+  background: #332416;
+  border: 1px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:6507 */
+:where(:root[data-theme="tactical"]) .coach-add-sug-btn:hover:not(:disabled) {
+  background: #332416;
+}
+/* index.css:6511 */
+:where(:root[data-theme="tactical"]) .coach-add-sug-btn.added {
+  background: #1A201B;
+  border-color: rgba(232, 240, 226, 0.14);
+  color: #A0A99E;
+}
+/* index.css:6518 */
+:where(:root[data-theme="tactical"]) .coach-replacements-card {
+  background: #332416;
+  border: 1px solid #FF8A45;
+}
+/* index.css:6529 */
+:where(:root[data-theme="tactical"]) .rep-card-title {
+  color: #FF8A45;
+}
+/* index.css:6538 */
+:where(:root[data-theme="tactical"]) .rep-row {
+  border-top: 1px dashed #FF8A45;
+}
+/* index.css:6560 */
+:where(:root[data-theme="tactical"]) .rep-from {
+  color: #737D71;
+}
+/* index.css:6566 */
+:where(:root[data-theme="tactical"]) .rep-arrow {
+  color: #FF6A1F;
+}
+/* index.css:6571 */
+:where(:root[data-theme="tactical"]) .rep-to {
+  color: #FF8A45;
+}
+/* index.css:6577 */
+:where(:root[data-theme="tactical"]) .rep-reason {
+  color: #FF8A45;
+}
+/* index.css:6583 */
+:where(:root[data-theme="tactical"]) .rep-apply-btn {
+  background: #FF6A1F;
+}
+/* index.css:6599 */
+:where(:root[data-theme="tactical"]) .rep-apply-btn:hover {
+  background: #FF6A1F;
+}
+/* index.css:6603 */
+:where(:root[data-theme="tactical"]) .rep-apply-btn.applied {
+  background: rgba(255, 106, 31, 0.2);
+  color: #FF6A1F;
+  border: 1px solid #FF8A45;
+}
+/* index.css:6611 */
+:where(:root[data-theme="tactical"]) .coach-suggested-plan-card {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+  box-shadow: 0 4px 14px rgba(255, 106, 31, 0.104);
+}
+/* index.css:6631 */
+:where(:root[data-theme="tactical"]) .coach-plan-badge {
+  background: #332416;
+  color: #FF8A45;
+  border: 1px solid #FF8A45;
+}
+/* index.css:6644 */
+:where(:root[data-theme="tactical"]) .coach-plan-week-pill {
+  color: #FF8A45;
+  background: #332416;
+}
+/* index.css:6653 */
+:where(:root[data-theme="tactical"]) .coach-plan-title {
+  color: #F3F5EF;
+}
+/* index.css:6668 */
+:where(:root[data-theme="tactical"]) .coach-plan-meta-chip {
+  background: #141915;
+  border: 1px solid rgba(255, 106, 31, 0.45);
+  color: #FF8A45;
+}
+/* index.css:6681 */
+:where(:root[data-theme="tactical"]) .coach-plan-reason-box {
+  background: #141915;
+  border-left: 3px solid #FF6A1F;
+  color: #CDD4C9;
+}
+/* index.css:6701 */
+:where(:root[data-theme="tactical"]) .coach-plan-ex-item {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6711 */
+:where(:root[data-theme="tactical"]) .coach-plan-ex-num {
+  background: #332416;
+  color: #FF6A1F;
+}
+/* index.css:6732 */
+:where(:root[data-theme="tactical"]) .coach-plan-ex-name {
+  color: #F3F5EF;
+}
+/* index.css:6741 */
+:where(:root[data-theme="tactical"]) .coach-plan-ex-sets {
+  color: #A0A99E;
+}
+/* index.css:6753 */
+:where(:root[data-theme="tactical"]) .coach-plan-apply-btn {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  box-shadow: 0 4px 12px rgba(255, 106, 31, 0.325);
+}
+/* index.css:6780 */
+:where(:root[data-theme="tactical"]) .coach-plan-apply-btn.applied,
+:where(:root[data-theme="tactical"]) .coach-plan-apply-btn:disabled {
+  background: #242B25 !important;
+  color: #FF6A1F !important;
+  border: 1px solid rgba(232, 240, 226, 0.14) !important;
+}
+/* index.css:6798 */
+:where(:root[data-theme="tactical"]) .typing-dot {
+  background: #FF6A1F;
+}
+/* index.css:6831 */
+:where(:root[data-theme="tactical"]) .coach-memory-item {
+  color: #F3F5EF;
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:6844 */
+:where(:root[data-theme="tactical"]) .coach-memory-bullet {
+  color: #FF6A1F;
+}
+/* index.css:7681 */
+:where(:root[data-theme="tactical"]) .countdown-modal-overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+/* index.css:7694 */
+:where(:root[data-theme="tactical"]) .countdown-modal-box {
+  background: #141915;
+  border: 1px solid rgba(255, 106, 31, 0.2);
+}
+/* index.css:7716 */
+:where(:root[data-theme="tactical"]) .countdown-btn-close {
+  background: #1A201B;
+}
+/* index.css:7731 */
+:where(:root[data-theme="tactical"]) .countdown-btn-close:active {
+  background: #242B25;
+}
+/* index.css:7744 */
+:where(:root[data-theme="tactical"]) .countdown-pill {
+  background: #332416;
+  color: #FF8A45;
+}
+/* index.css:7758 */
+:where(:root[data-theme="tactical"]) .countdown-pulse-dot {
+  background: #FF6A1F;
+}
+/* index.css:7766 */
+:where(:root[data-theme="tactical"]) .countdown-title {
+  color: #F3F5EF;
+}
+/* index.css:7775 */
+:where(:root[data-theme="tactical"]) .countdown-subtitle {
+  color: #A0A99E;
+}
+/* index.css:7807 */
+:where(:root[data-theme="tactical"]) .countdown-digit {
+  color: #FF6A1F;
+}
+/* index.css:7822 */
+:where(:root[data-theme="tactical"]) .countdown-go-text {
+  color: #FF6A1F;
+}
+/* index.css:7831 */
+:where(:root[data-theme="tactical"]) .countdown-label {
+  color: #737D71;
+}
+/* index.css:7840 */
+:where(:root[data-theme="tactical"]) .countdown-tip-box {
+  background: #332416;
+  border: 1px solid rgba(255, 106, 31, 0.45);
+  color: #FF8A45;
+}
+/* index.css:7856 */
+:where(:root[data-theme="tactical"]) .countdown-btn-skip {
+  border: 1.5px solid #FF8A45;
+  background: #141915;
+  color: #FF6A1F;
+  box-shadow: 0 2px 8px rgba(255, 106, 31, 0.104);
+}
+/* index.css:7873 */
+:where(:root[data-theme="tactical"]) .countdown-btn-skip:active {
+  background: #332416;
+}
+/* index.css:7879 */
+:where(:root[data-theme="tactical"]) .workout-countdown-pill {
+  background: #332416;
+  border: 1px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:7889 */
+:where(:root[data-theme="tactical"]) .workout-countdown-pill:active {
+  background: #332416;
+}
+/* index.css:7894 */
+:where(:root[data-theme="tactical"]) .workout-timer-dot {
+  background: #FF6A1F;
+}
+/* index.css:7903 */
+:where(:root[data-theme="tactical"]) .setrow .setgo.pulse-play-btn {
+  background: #332416 !important;
+  color: #FF6A1F !important;
+  border: 1px solid #FF8A45 !important;
+  box-shadow: 0 2px 6px rgba(255, 106, 31, 0.156) !important;
+}
+/* index.css:7910 */
+:where(:root[data-theme="tactical"]) .setrow .setgo.pulse-play-btn:not(:disabled):active {
+  background: #FF6A1F !important;
+}
+/* index.css:7917 */
+:where(:root[data-theme="tactical"]) .clean-header {
+  border-bottom: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:7933 */
+:where(:root[data-theme="tactical"]) .clean-pill-btn {
+  background: #141915;
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+  color: #F3F5EF;
+}
+/* index.css:7949 */
+:where(:root[data-theme="tactical"]) .clean-pill-btn:hover {
+  border-color: #FF6A1F;
+  color: #FF6A1F;
+  background: #332416;
+}
+/* index.css:7959 */
+:where(:root[data-theme="tactical"]) .clean-pill-btn.ai-pill {
+  border-color: #FF8A45;
+  background: #332416;
+  color: #FF8A45;
+}
+/* index.css:7965 */
+:where(:root[data-theme="tactical"]) .clean-action-card {
+  background: #141915;
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.128);
+}
+/* index.css:7976 */
+:where(:root[data-theme="tactical"]) .clean-card-tag {
+  color: #FF6A1F;
+}
+/* index.css:7987 */
+:where(:root[data-theme="tactical"]) .clean-card-title {
+  color: #F3F5EF;
+}
+/* index.css:7996 */
+:where(:root[data-theme="tactical"]) .clean-card-meta {
+  color: #A0A99E;
+}
+/* index.css:8006 */
+:where(:root[data-theme="tactical"]) .btn-clean-start {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  box-shadow: 0 6px 20px rgba(255, 106, 31, 0.455);
+}
+/* index.css:8025 */
+:where(:root[data-theme="tactical"]) .btn-clean-start:hover {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+}
+/* index.css:8034 */
+:where(:root[data-theme="tactical"]) .clean-scanner-card {
+  background: #141915;
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.096);
+}
+/* index.css:8052 */
+:where(:root[data-theme="tactical"]) .clean-scanner-title {
+  color: #F3F5EF;
+}
+/* index.css:8061 */
+:where(:root[data-theme="tactical"]) .clean-scanner-badge {
+  color: #FF6A1F;
+  background: #332416;
+  border: 1px solid #FF8A45;
+}
+/* index.css:8072 */
+:where(:root[data-theme="tactical"]) .clean-drawer-overlay {
+  background: rgba(0, 0, 0, 0.65);
+}
+/* index.css:8084 */
+:where(:root[data-theme="tactical"]) .clean-drawer-content {
+  background: #141915;
+}
+/* index.css:8101 */
+:where(:root[data-theme="tactical"]) .clean-drawer-header {
+  border-bottom: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:8110 */
+:where(:root[data-theme="tactical"]) .clean-drawer-header h3 {
+  color: #F3F5EF;
+}
+/* index.css:8117 */
+:where(:root[data-theme="tactical"]) .clean-drawer-close {
+  background: #1A201B;
+  color: #A0A99E;
+}
+/* index.css:8131 */
+:where(:root[data-theme="tactical"]) .clean-drawer-close:hover {
+  background: #242B25;
+  color: #F3F5EF;
+}
+/* index.css:8136 */
+:where(:root[data-theme="tactical"]) .clean-calendar-summary {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:8147 */
+:where(:root[data-theme="tactical"]) .clean-streak-num {
+  color: #F3F5EF;
+}
+/* index.css:8153 */
+:where(:root[data-theme="tactical"]) .clean-streak-sub {
+  color: #A0A99E;
+}
+/* index.css:8158 */
+:where(:root[data-theme="tactical"]) .clean-exercise-item {
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  background: #1A201B;
+}
+/* index.css:8178 */
+:where(:root[data-theme="tactical"]) .clean-ex-num {
+  background: #332416;
+  color: #FF8A45;
+}
+/* index.css:8192 */
+:where(:root[data-theme="tactical"]) .clean-ex-name {
+  color: #F3F5EF;
+}
+/* index.css:8200 */
+:where(:root[data-theme="tactical"]) .clean-ex-sub {
+  color: #A0A99E;
+}
+/* index.css:8206 */
+:where(:root[data-theme="tactical"]) .btn-swap-ex {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #CDD4C9;
+}
+/* index.css:8222 */
+:where(:root[data-theme="tactical"]) .btn-swap-ex:hover {
+  background: #1A201B;
+  border-color: rgba(232, 240, 226, 0.26);
+}
+/* index.css:8227 */
+:where(:root[data-theme="tactical"]) .btn-add-ex-drawer {
+  background: #141915;
+  border: 1.5px dashed #FF6A1F;
+  color: #FF6A1F;
+}
+/* index.css:8245 */
+:where(:root[data-theme="tactical"]) .btn-add-ex-drawer:hover {
+  background: #332416;
+}
+/* index.css:8249 */
+:where(:root[data-theme="tactical"]) .btn-coach-drawer {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:8268 */
+:where(:root[data-theme="tactical"]) .workout-focus-box {
+  background: #141915;
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+}
+/* index.css:8280 */
+:where(:root[data-theme="tactical"]) .workout-spotlight-box {
+  background: linear-gradient(180deg, #1A201B 0%, #1A201B 100%);
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:8293 */
+:where(:root[data-theme="tactical"]) .workout-spotlight-header {
+  color: #FF6A1F;
+}
+/* index.css:8305 */
+:where(:root[data-theme="tactical"]) .workout-big-timer {
+  color: #F3F5EF;
+}
+/* index.css:8316 */
+:where(:root[data-theme="tactical"]) .workout-timer-bar-wrap {
+  background: #242B25;
+}
+/* index.css:8326 */
+:where(:root[data-theme="tactical"]) .workout-timer-bar-fill {
+  background: linear-gradient(90deg, #FF6A1F 0%, #FF6A1F 100%);
+}
+/* index.css:8343 */
+:where(:root[data-theme="tactical"]) .btn-focus-play {
+  background: #FF6A1F;
+  box-shadow: 0 4px 16px rgba(255, 106, 31, 0.39);
+}
+/* index.css:8365 */
+:where(:root[data-theme="tactical"]) .btn-focus-pause {
+  background: #FF6A1F;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.39);
+}
+/* index.css:8387 */
+:where(:root[data-theme="tactical"]) .btn-focus-done {
+  background: #FF6A1F;
+  box-shadow: 0 4px 16px rgba(255, 106, 31, 0.364);
+}
+/* index.css:8409 */
+:where(:root[data-theme="tactical"]) .btn-focus-reset {
+  background: #141915;
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+  color: #A0A99E;
+}
+/* index.css:8448 */
+:where(:root[data-theme="tactical"]) .workout-series-chip.active {
+  background: #FF6A1F;
+  box-shadow: 0 2px 8px rgba(255, 106, 31, 0.325);
+}
+/* index.css:8454 */
+:where(:root[data-theme="tactical"]) .workout-series-chip.done {
+  background: #332416;
+  color: #FF8A45;
+  border: 1px solid #FF8A45;
+}
+/* index.css:8460 */
+:where(:root[data-theme="tactical"]) .workout-series-chip.pending {
+  background: #1A201B;
+  color: #A0A99E;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:8466 */
+:where(:root[data-theme="tactical"]) .workout-rest-box {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+}
+/* index.css:8499 */
+:where(:root[data-theme="tactical"]) .clean-scanner-link {
+  color: #FF6A1F;
+}
+/* index.css:8508 */
+:where(:root[data-theme="tactical"]) .clean-scanner-footer-hint {
+  background: #332416;
+  border: 1px solid rgba(255, 106, 31, 0.45);
+  color: #FF8A45;
+}
+/* index.css:8525 */
+:where(:root[data-theme="tactical"]) .clean-scanner-footer-hint:hover {
+  background: #332416;
+}
+/* index.css:8554 */
+:where(:root[data-theme="tactical"]) .workout-spotlight-rest-pill:hover {
+  background: #332416;
+  border-color: #FF8A45;
+}
+/* index.css:8600 */
+:where(:root[data-theme="tactical"]) .chal-bot-speech-bubble {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+  color: #F3F5EF;
+  box-shadow: 0 4px 14px rgba(255, 106, 31, 0.182);
+}
+/* index.css:8619 */
+:where(:root[data-theme="tactical"]) .chal-bot-speech-bubble:hover {
+  background: #332416;
+}
+/* index.css:8624 */
+:where(:root[data-theme="tactical"]) .chal-bot-speech-bubble:hover .chal-bubble-arrow {
+  background: #332416;
+}
+/* index.css:8628 */
+:where(:root[data-theme="tactical"]) .chal-bubble-arrow {
+  background: #332416;
+  border-top: 1.5px solid #FF8A45;
+  border-right: 1.5px solid #FF8A45;
+}
+/* index.css:8641 */
+:where(:root[data-theme="tactical"]) .chal-floating-bot-btn {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  border: 2.5px solid #FF8A45;
+  box-shadow: 0 0 0 4px rgba(255, 106, 31, 0.5), 0 8px 24px rgba(255, 106, 31, 0.5);
+}
+/* index.css:8658 */
+:where(:root[data-theme="tactical"]) .chal-floating-bot-btn:hover {
+  box-shadow: 0 0 0 6px rgba(255, 106, 31, 0.5), 0 10px 28px rgba(255, 106, 31, 0.5);
+}
+/* index.css:8689 */
+:where(:root[data-theme="tactical"]) .coach-avatar-circle {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  border: 2px solid #FF8A45;
+  box-shadow: 0 0 0 3px rgba(255, 106, 31, 0.5), 0 4px 14px rgba(255, 106, 31, 0.455);
+}
+/* index.css:8732 */
+:where(:root[data-theme="tactical"]) .chal-feedback-card {
+  background: linear-gradient(135deg, #332416 0%, #332416 100%);
+  border: 1.5px solid #FF8A45;
+  box-shadow: 0 4px 18px rgba(255, 106, 31, 0.156);
+}
+/* index.css:8748 */
+:where(:root[data-theme="tactical"]) .chal-feedback-title {
+  color: #FF8A45;
+}
+/* index.css:8757 */
+:where(:root[data-theme="tactical"]) .chal-feedback-close {
+  color: #A0A99E;
+}
+/* index.css:8770 */
+:where(:root[data-theme="tactical"]) .chal-feedback-close:hover {
+  color: #F3F5EF;
+}
+/* index.css:8775 */
+:where(:root[data-theme="tactical"]) .chal-feedback-desc {
+  color: #CDD4C9;
+}
+/* index.css:8794 */
+:where(:root[data-theme="tactical"]) .chal-feedback-btn {
+  border: 1.5px solid rgba(232, 240, 226, 0.14);
+  background: #141915;
+  color: #F3F5EF;
+}
+/* index.css:8816 */
+:where(:root[data-theme="tactical"]) .chal-feedback-btn.light:hover {
+  border-color: #FF8A45;
+  background: #332416;
+}
+/* index.css:8821 */
+:where(:root[data-theme="tactical"]) .chal-feedback-btn.perfect:hover {
+  border-color: #FFB800;
+  background: #2E2A13;
+}
+/* index.css:8826 */
+:where(:root[data-theme="tactical"]) .chal-feedback-btn.heavy:hover {
+  border-color: #FF5C4D;
+  background: #33221C;
+}
+/* index.css:8831 */
+:where(:root[data-theme="tactical"]) .chal-feedback-btn.pain:hover {
+  border-color: #FF6A1F;
+  background: #332416;
+}
+/* index.css:8861 */
+:where(:root[data-theme="tactical"]) .live-dot {
+  background: #FF6A1F;
+  box-shadow: 0 0 0 0 rgba(255, 106, 31, 0.5);
+}
+/* index.css:8886 */
+:where(:root[data-theme="tactical"]) .transf-header {
+  color: #F3F5EF;
+}
+/* index.css:8906 */
+:where(:root[data-theme="tactical"]) .transf-labels-row {
+  border-top: 1px dashed rgba(232, 240, 226, 0.14);
+}
+/* index.css:8932 */
+:where(:root[data-theme="tactical"]) .milestone-day {
+  color: #A0A99E;
+}
+/* index.css:8939 */
+:where(:root[data-theme="tactical"]) .milestone-val {
+  color: #F3F5EF;
+}
+/* index.css:8945 */
+:where(:root[data-theme="tactical"]) .milestone-val.goal-val {
+  color: #FF6A1F;
+}
+/* index.css:8949 */
+:where(:root[data-theme="tactical"]) .milestone-sub {
+  color: #737D71;
+}
+/* index.css:8955 */
+:where(:root[data-theme="tactical"]) .milestone-sub.green {
+  color: #FF6A1F;
+}
+/* index.css:8969 */
+:where(:root[data-theme="tactical"]) .anchoring-header {
+  color: #CDD4C9;
+}
+/* index.css:8981 */
+:where(:root[data-theme="tactical"]) .anchoring-row {
+  border-bottom: 1px solid rgba(232, 240, 226, 0.14);
+  color: #A0A99E;
+}
+/* index.css:8995 */
+:where(:root[data-theme="tactical"]) .anchoring-row.highlight {
+  background: #332416;
+  border: 1px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:9010 */
+:where(:root[data-theme="tactical"]) .anchoring-cross {
+  color: #FFB4AA;
+}
+/* index.css:9015 */
+:where(:root[data-theme="tactical"]) .anchoring-check {
+  color: #FF6A1F;
+}
+/* index.css:9020 */
+:where(:root[data-theme="tactical"]) .anchoring-val.strike {
+  color: #737D71;
+}
+/* index.css:9026 */
+:where(:root[data-theme="tactical"]) .anchoring-val.green {
+  color: #FF6A1F;
+}
+/* index.css:9032 */
+:where(:root[data-theme="tactical"]) .mbway-input-box {
+  background: #332416;
+  border: 1.5px solid #FF6A1F;
+}
+/* index.css:9041 */
+:where(:root[data-theme="tactical"]) .mbway-input-box label {
+  color: #FF8A45;
+}
+/* index.css:9115 */
+:where(:root[data-theme="tactical"]) .chal-header-day-text em {
+  color: #737D71;
+}
+/* index.css:9186 */
+:where(:root[data-theme="tactical"]) .chal-hero-tag,
+:where(:root[data-theme="tactical"]) .tag.acc {
+  color: #FF8A45;
+}
+/* index.css:9823 */
+:where(:root[data-theme="tactical"]) .btn-gift {
+  background: #332416;
+  color: #FF8A45;
+  border: 1px solid #FF8A45;
+}
+/* index.css:9828 */
+:where(:root[data-theme="tactical"]) .btn-gift:hover {
+  background: #332416;
+}
+/* index.css:9832 */
+:where(:root[data-theme="tactical"]) .btn-disc {
+  background: #1A201B;
+  color: #DCCDA2;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:9837 */
+:where(:root[data-theme="tactical"]) .btn-disc:hover {
+  background: #242B25;
+}
+/* index.css:9959 */
+:where(:root[data-theme="tactical"]) .pwa-welcome-icon-wrap {
+  background: linear-gradient(135deg, #332416 0%, #FF8A45 100%);
+  box-shadow: 0 4px 16px rgba(255, 106, 31, 0.312);
+}
+/* index.css:9971 */
+:where(:root[data-theme="tactical"]) .pwa-welcome-pill {
+  background: #332416;
+  color: #FF8A45;
+}
+/* index.css:9986 */
+:where(:root[data-theme="tactical"]) .pwa-welcome-title {
+  color: #F3F5EF;
+}
+/* index.css:9994 */
+:where(:root[data-theme="tactical"]) .pwa-welcome-sub {
+  color: #CDD4C9;
+}
+/* index.css:10001 */
+:where(:root[data-theme="tactical"]) .pwa-welcome-checklist {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10013 */
+:where(:root[data-theme="tactical"]) .pwa-welcome-check-row {
+  color: #F3F5EF;
+}
+/* index.css:10022 */
+:where(:root[data-theme="tactical"]) .pwa-mobile-callout {
+  background: linear-gradient(135deg, #332416 0%, #332416 100%);
+  border: 1.5px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:10037 */
+:where(:root[data-theme="tactical"]) .pwa-skip-link {
+  color: #A0A99E;
+}
+/* index.css:10061 */
+:where(:root[data-theme="tactical"]) .pwa-back-btn {
+  background: #1A201B;
+  color: #CDD4C9;
+}
+/* index.css:10093 */
+:where(:root[data-theme="tactical"]) .pwa-app-preview {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10103 */
+:where(:root[data-theme="tactical"]) .pwa-app-icon {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.512);
+}
+/* index.css:10118 */
+:where(:root[data-theme="tactical"]) .pwa-app-meta strong {
+  color: #F3F5EF;
+}
+/* index.css:10124 */
+:where(:root[data-theme="tactical"]) .pwa-app-meta span {
+  color: #A0A99E;
+}
+/* index.css:10130 */
+:where(:root[data-theme="tactical"]) .pwa-installed-box {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:10152 */
+:where(:root[data-theme="tactical"]) .pwa-inapp-card {
+  background: #2E2A13;
+  border: 1.5px solid #FFB800;
+  color: #FF6A1F;
+}
+/* index.css:10185 */
+:where(:root[data-theme="tactical"]) .pwa-copy-handoff-btn {
+  background: #FF6A1F;
+}
+/* index.css:10201 */
+:where(:root[data-theme="tactical"]) .pwa-platform-tabs {
+  background: #1A201B;
+}
+/* index.css:10210 */
+:where(:root[data-theme="tactical"]) .pwa-ptab {
+  color: #CDD4C9;
+}
+/* index.css:10225 */
+:where(:root[data-theme="tactical"]) .pwa-ptab.is-active {
+  background: #141915;
+  color: #FF6A1F;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.256);
+}
+/* index.css:10237 */
+:where(:root[data-theme="tactical"]) .pwa-browser-tip {
+  background: #1A201B;
+  border: 1px solid rgba(142, 156, 106, 0.45);
+  color: #DCCDA2;
+}
+/* index.css:10250 */
+:where(:root[data-theme="tactical"]) .pwa-native-install-btn {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+  box-shadow: 0 6px 16px rgba(255, 106, 31, 0.364);
+}
+/* index.css:10272 */
+:where(:root[data-theme="tactical"]) .pwa-status-msg {
+  color: #FF8A45;
+  background: #332416;
+  border: 1px solid #FF8A45;
+}
+/* index.css:10292 */
+:where(:root[data-theme="tactical"]) .pwa-step-item {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10302 */
+:where(:root[data-theme="tactical"]) .pwa-step-num {
+  background: #FF6A1F;
+}
+/* index.css:10322 */
+:where(:root[data-theme="tactical"]) .pwa-step-title {
+  color: #F3F5EF;
+}
+/* index.css:10332 */
+:where(:root[data-theme="tactical"]) .pwa-step-copy p {
+  color: #A0A99E;
+}
+/* index.css:10339 */
+:where(:root[data-theme="tactical"]) .pwa-key-pill {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  color: #DCCDA2;
+}
+/* index.css:10391 */
+:where(:root[data-theme="tactical"]) .p30-gender-card {
+  border: 2px solid rgba(232, 240, 226, 0.14);
+  background: #242B25;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+/* index.css:10406 */
+:where(:root[data-theme="tactical"]) .p30-gender-card:hover,
+:where(:root[data-theme="tactical"]) .p30-gender-card.is-selected {
+  border-color: #FF6A1F;
+  box-shadow: 0 10px 26px rgba(255, 106, 31, 0.338);
+}
+/* index.css:10413 */
+:where(:root[data-theme="tactical"]) .p30-gender-card:focus-visible {
+  outline: 3px solid #FF6A1F;
+}
+/* index.css:10426 */
+:where(:root[data-theme="tactical"]) .p30-gender-bar {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+}
+/* index.css:10451 */
+:where(:root[data-theme="tactical"]) .p30-age-card {
+  border: 2px solid rgba(232, 240, 226, 0.14);
+  background: #242B25;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.256);
+}
+/* index.css:10466 */
+:where(:root[data-theme="tactical"]) .p30-age-card:hover,
+:where(:root[data-theme="tactical"]) .p30-age-card.is-selected {
+  border-color: #FF6A1F;
+  box-shadow: 0 8px 22px rgba(255, 106, 31, 0.312);
+}
+/* index.css:10473 */
+:where(:root[data-theme="tactical"]) .p30-age-card:focus-visible {
+  outline: 3px solid #FF6A1F;
+}
+/* index.css:10486 */
+:where(:root[data-theme="tactical"]) .p30-age-bar {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+}
+/* index.css:10504 */
+:where(:root[data-theme="tactical"]) .p30-score-card {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.192);
+}
+/* index.css:10524 */
+:where(:root[data-theme="tactical"]) .p30-score-circle {
+  background: #1A201B;
+  border: 4px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10536 */
+:where(:root[data-theme="tactical"]) .p30-score-circle strong {
+  color: #F3F5EF;
+}
+/* index.css:10543 */
+:where(:root[data-theme="tactical"]) .p30-score-circle span {
+  color: #A0A99E;
+}
+/* index.css:10550 */
+:where(:root[data-theme="tactical"]) .p30-score-circle.target {
+  background: #332416;
+  border-color: #FF6A1F;
+  box-shadow: 0 6px 16px rgba(255, 106, 31, 0.26);
+}
+/* index.css:10556 */
+:where(:root[data-theme="tactical"]) .p30-score-circle.target strong,
+:where(:root[data-theme="tactical"]) .p30-score-circle.target span {
+  color: #FF8A45;
+}
+/* index.css:10561 */
+:where(:root[data-theme="tactical"]) .p30-score-arrow {
+  color: #FF6A1F;
+}
+/* index.css:10573 */
+:where(:root[data-theme="tactical"]) .p30-sbar-head {
+  color: #CDD4C9;
+}
+/* index.css:10582 */
+:where(:root[data-theme="tactical"]) .p30-sbar-track {
+  background: #242B25;
+}
+/* index.css:10590 */
+:where(:root[data-theme="tactical"]) .p30-sbar-fill {
+  background: linear-gradient(90deg, #FF6A1F 0%, #FF6A1F 100%);
+}
+/* index.css:10596 */
+:where(:root[data-theme="tactical"]) .p30-score-callout {
+  background: #332416;
+  border: 1px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:10625 */
+:where(:root[data-theme="tactical"]) .p30-field label {
+  color: #F3F5EF;
+}
+/* index.css:10634 */
+:where(:root[data-theme="tactical"]) .p30-input {
+  border: 1.5px solid rgba(232, 240, 226, 0.4);
+  background: #141915;
+  color: #F3F5EF;
+}
+/* index.css:10647 */
+:where(:root[data-theme="tactical"]) .p30-input:focus-visible {
+  outline: 3px solid #FF6A1F;
+  border-color: #FF6A1F;
+}
+/* index.css:10653 */
+:where(:root[data-theme="tactical"]) .p30-input:user-invalid,
+:where(:root[data-theme="tactical"]) .p30-input[aria-invalid="true"] {
+  border-color: #FF5C4D;
+}
+/* index.css:10664 */
+:where(:root[data-theme="tactical"]) .p30-field-err {
+  color: #FFB4AA;
+}
+/* index.css:10671 */
+:where(:root[data-theme="tactical"]) .p30-optin-row {
+  color: #CDD4C9;
+}
+/* index.css:10683 */
+:where(:root[data-theme="tactical"]) .p30-optin-row input {
+  accent-color: #FF6A1F;
+}
+/* index.css:10692 */
+:where(:root[data-theme="tactical"]) .p30-privacy-hint {
+  color: #CDD4C9;
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10803 */
+:where(:root[data-theme="tactical"]) .p30-promo-applied {
+  background: #332416;
+  border: 1.5px solid #FF8A45;
+  color: #FF8A45;
+}
+/* index.css:10818 */
+:where(:root[data-theme="tactical"]) .p30-ba-card {
+  background: #141915;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10826 */
+:where(:root[data-theme="tactical"]) .p30-ba-head {
+  color: #F3F5EF;
+}
+/* index.css:10842 */
+:where(:root[data-theme="tactical"]) .p30-ba-col {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10853 */
+:where(:root[data-theme="tactical"]) .p30-ba-col.is-goal {
+  background: #332416;
+  border-color: #FF8A45;
+}
+/* index.css:10867 */
+:where(:root[data-theme="tactical"]) .p30-ba-pill {
+  background: #242B25;
+  color: #CDD4C9;
+}
+/* index.css:10877 */
+:where(:root[data-theme="tactical"]) .p30-ba-pill.is-goal {
+  background: #FF6A1F;
+}
+/* index.css:10890 */
+:where(:root[data-theme="tactical"]) .p30-ba-metrics > div {
+  color: #CDD4C9;
+}
+/* index.css:10896 */
+:where(:root[data-theme="tactical"]) .p30-ba-metrics strong {
+  color: #F3F5EF;
+}
+/* index.css:10900 */
+:where(:root[data-theme="tactical"]) .p30-ba-metrics strong.green {
+  color: #FF8A45;
+}
+/* index.css:10911 */
+:where(:root[data-theme="tactical"]) .checkout-plan-card:has(input:focus-visible) {
+  outline: 3px solid #FF6A1F;
+}
+/* index.css:10916 */
+:where(:root[data-theme="tactical"]) .plan-badge-popular {
+  background: linear-gradient(135deg, #FF6A1F 0%, #FF6A1F 100%);
+}
+/* index.css:10934 */
+:where(:root[data-theme="tactical"]) .p30-perday-box {
+  background: #1A201B;
+  border: 1px solid rgba(232, 240, 226, 0.14);
+}
+/* index.css:10953 */
+:where(:root[data-theme="tactical"]) .p30-perday-old {
+  color: #737D71;
+}
+/* index.css:10958 */
+:where(:root[data-theme="tactical"]) .p30-perday-val {
+  color: #FF8A45;
+}
+/* index.css:10964 */
+:where(:root[data-theme="tactical"]) .p30-perday-box small {
+  color: #A0A99E;
+}
+/* index.css:10970 */
+:where(:root[data-theme="tactical"]) .p30-pdf-mini-pill {
+  color: #FF8A45;
+  background: #332416;
+}
+/* index.css:10983 */
+:where(:root[data-theme="tactical"]) .inc-item.is-bonus {
+  background: #332416;
+  border: 1px solid #FF8A45;
+}
+/* index.css:10999 */
+:where(:root[data-theme="tactical"]) .p30-faq-heading {
+  color: #F3F5EF;
+}
+/* index.css:11006 */
+:where(:root[data-theme="tactical"]) details.p30-faq-item {
+  border: 1px solid rgba(232, 240, 226, 0.14);
+  background: #141915;
+}
+/* index.css:11013 */
+:where(:root[data-theme="tactical"]) details.p30-faq-item > summary {
+  color: #F3F5EF;
+}
+/* index.css:11029 */
+:where(:root[data-theme="tactical"]) details.p30-faq-item > summary::before {
+  background-color: #FF6A1F;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#242B25' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* index.css:11053 */
+:where(:root[data-theme="tactical"]) details.p30-faq-item > p {
+  color: #CDD4C9;
+}
+/* index.css:11073 */
+:where(:root[data-theme="tactical"]) .p30-legal-link {
+  color: #A0A99E;
+}
+/* index.css:11216 */
+:where(:root[data-theme="tactical"]) .p30-access-input {
+  border: 1.5px solid rgba(232, 240, 226, 0.4);
+  background: #141915;
+  color: #F3F5EF;
+}
+/* index.css:11229 */
+:where(:root[data-theme="tactical"]) .p30-access-input:focus-visible {
+  outline: 3px solid #FF6A1F;
+  border-color: #FF6A1F;
+}
+/* index.css:11235 */
+:where(:root[data-theme="tactical"]) .p30-access-input:user-invalid,
+:where(:root[data-theme="tactical"]) .p30-access-input[aria-invalid="true"] {
+  border-color: #FF5C4D;
+}
+
+/* ------------------------------- hand-tuned (after the generated part, so they win) -- */
+/* Page backdrop: the same olive glow as the quiz, very faint behind the app */
+:where(:root[data-theme="tactical"]) body {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(142, 156, 106, 0.14), transparent 60%),
+    #0A0D0B;
+  background-attachment: fixed;
+}
+
+/* Headlines: condensed poster type, like the quiz */
+:where(:root[data-theme="tactical"]) .hdr h1,
+:where(:root[data-theme="tactical"]) .view-content h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em !important;
+  color: #F3F5EF;
+}
+:where(:root[data-theme="tactical"]) .chal-hero-title {
+  text-transform: uppercase;
+  color: #F3F5EF;
+}
+
+/* Main buttons: the quiz's orange gradient, dark ink, poster type */
+:where(:root[data-theme="tactical"]) .btn.primary {
+  background: var(--btn-grad);
+  color: #1A0C03;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(255, 106, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+:where(:root[data-theme="tactical"]) .btn.primary:active { background: #F0560D; }
+:where(:root[data-theme="tactical"]) .btn.primary.sm { font-size: 16px; }
+
+/* Tab bar: dark glass, orange for the current tab */
+:where(:root[data-theme="tactical"]) #tabbar {
+  background: rgba(15, 19, 16, 0.92) !important;
+  border-top: 1px solid rgba(232, 240, 226, 0.08) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+/* Body figure (Challenge "areas worked", Plan, Stats): same ramp as the quiz */
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-sil { fill: #1F2620 !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-v path { stroke: rgba(232, 240, 226, 0.16) !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m { fill: #2E3830 !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l1 { fill: #6B3417 !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l2 { fill: #A9481A !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l3 { fill: #E05B1A !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.l4 { fill: #FF6A1F !important; }
+:where(:root[data-theme="tactical"]) .isolated-bodymap-box .bm-m.sel { fill: #FF6A1F !important; stroke: #FFB27F !important; }
+
+/* Today page: big start button and the coach bubble */
+:where(:root[data-theme="tactical"]) .chal-start-btn,
+:where(:root[data-theme="tactical"]) .btn-gate-cta {
+  background: var(--btn-grad);
+  color: #1A0C03;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(255, 106, 31, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+:where(:root[data-theme="tactical"]) .chal-start-btn:hover,
+:where(:root[data-theme="tactical"]) .btn-gate-cta:hover { background: var(--btn-grad); filter: brightness(1.05); }
+:where(:root[data-theme="tactical"]) .chal-bot-speech-bubble {
+  background: #232A24;
+  border: 1px solid rgba(255, 106, 31, 0.5);
+  color: #F3F5EF;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+:where(:root[data-theme="tactical"]) .chal-bot-speech-bubble:hover,
+:where(:root[data-theme="tactical"]) .chal-bot-speech-bubble:hover .chal-bubble-arrow { background: #2A322B; }
+:where(:root[data-theme="tactical"]) .chal-bubble-arrow {
+  background: #232A24;
+  border-top: 1px solid rgba(255, 106, 31, 0.5);
+  border-right: 1px solid rgba(255, 106, 31, 0.5);
+}
+
+
+/* Option rows with a leading mark (language flags in Settings) */
+.lrow-lead { display: flex; flex: none; margin-right: 12px; }
+.lrow-lead svg { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)); }

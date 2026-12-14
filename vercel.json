@@ -1,0 +1,132 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "crons": [
+    {
+      "path": "/api/cron/renewal-reminders",
+      "schedule": "0 9 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/).*)",
+      "destination": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    "fra1"
+  ],
+  "redirects": [
+    {
+      "source": "/crm",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/crm/",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/admin/",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/admin-crm",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/admin-crm/",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/dono",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/dono/",
+      "destination": "/#/crm",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/#/entrar",
+      "permanent": false
+    },
+    {
+      "source": "/login/",
+      "destination": "/#/entrar",
+      "permanent": false
+    },
+    {
+      "source": "/entrar",
+      "destination": "/#/entrar",
+      "permanent": false
+    },
+    {
+      "source": "/entrar/",
+      "destination": "/#/entrar",
+      "permanent": false
+    },
+    {
+      "source": "/acesso",
+      "destination": "/#/entrar",
+      "permanent": false
+    },
+    {
+      "source": "/acesso/",
+      "destination": "/#/entrar",
+      "permanent": false
+    },
+    {
+      "source": "/quiz",
+      "destination": "/#/quiz",
+      "permanent": false
+    },
+    {
+      "source": "/quiz/",
+      "destination": "/#/quiz",
+      "permanent": false
+    }
+  ]
+}

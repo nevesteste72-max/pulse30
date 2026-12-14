@@ -10,6 +10,7 @@ import { setLang } from '../lib/i18n.js'
 import { getAccessText } from '../lib/accessTranslations.js'
 import WelcomeModal from '../components/WelcomeModal.jsx'
 import { track } from '../lib/pixel.js'
+import { clarityEvent, clarityVirtualPage } from '../lib/clarity.js'
 
 // Where Stripe sends the buyer back (?session_id=…) and where the emailed access link lands
 // (?acesso=…). Nothing is unlocked from the URL alone: the session or token is checked by the
@@ -88,6 +89,8 @@ export default function CheckoutReturn({ onExit }) {
         if (sessionId) {
           const result = await redeemCheckout(sessionId)
           const plan = result?.subscription?.plan_type || ''
+          clarityVirtualPage('/compra-concluida')
+          clarityEvent('compra_concluida')
           track('Purchase', {
             value: Number(result?.paid?.amount ?? result?.subscription?.trial_amount ?? 0),
             currency: result?.paid?.currency || result?.subscription?.currency || 'EUR',

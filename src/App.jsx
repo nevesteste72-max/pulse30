@@ -125,6 +125,11 @@ function Shell() {
     if (de.dataset.theme !== want) de.dataset.theme = want
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta && screen !== 'quiz') meta.content = want === 'tactical' ? '#0A0D0B' : '#FFFFFF'
+    if (screen !== 'quiz' && screen !== 'return' && window.location.pathname !== '/') {
+      try {
+        window.history.replaceState(window.history.state, '', '/' + (window.location.search || '') + (window.location.hash || ''))
+      } catch { /* */ }
+    }
   }, [screen])
 
   if (screen === 'loading') return <div id="app">{spinner}</div>

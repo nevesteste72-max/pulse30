@@ -46,7 +46,7 @@ import {
   buildPromoCode
 } from '../lib/funnelLocale.js'
 import { track } from '../lib/pixel.js'
-import { clarityTag } from '../lib/clarity.js'
+import { clarityTag, clarityEvent, clarityVirtualPage } from '../lib/clarity.js'
 import LegalModal from '../components/LegalModal.jsx'
 import EmbeddedCheckoutModal from '../components/EmbeddedCheckoutModal.jsx'
 import LangFlag from '../components/LangFlag.jsx'
@@ -276,10 +276,30 @@ export default function QuizFunnel() {
   }, [screen])
 
   useEffect(() => {
+    const stepSlug = `/quiz-${String(screen).padStart(2, '0')}`
+    clarityVirtualPage(stepSlug)
     clarityTag('screen', String(screen))
     clarityTag('lang', currentLang)
     clarityTag('branch', branch)
-  }, [screen, currentLang, branch])
+    if (screen === 14) clarityTag('health_step', healthStep)
+
+    const milestone =
+      screen <= 2 ? 'quiz_inicio'
+      : screen === 3 ? 'quiz_objetivo'
+      : screen <= 6 ? 'quiz_biometria'
+      : screen === 7 ? 'quiz_diagnostico'
+      : screen <= 10 ? 'quiz_corpo_zonas'
+      : screen <= 13 ? 'quiz_rotina'
+      : screen === 14 ? 'quiz_saude'
+      : screen <= 17 ? 'quiz_habitos'
+      : screen === 18 ? 'quiz_score'
+      : screen === 20 ? 'quiz_email_visto'
+      : screen === 21 ? 'quiz_plano_visto'
+      : screen === 22 ? 'quiz_raspadinha_vista'
+      : screen === 23 ? 'quiz_oferta_vista'
+      : ''
+    if (milestone) clarityEvent(milestone)
+  }, [screen, currentLang, branch, healthStep])
 
   // Mini Calculation (Screen 7)
   useEffect(() => {
@@ -441,6 +461,7 @@ export default function QuizFunnel() {
     setEmailGateError('')
     if (emailValid) {
       track('Lead', { content_name: isMilitary ? 'Pulse30 military pre-paywall' : 'Pulse30 pre-paywall' })
+      clarityEvent('quiz_lead_enviado')
       captureQuizLead({
         email: customerEmail.trim(),
         name: customerName.trim(),
@@ -483,6 +504,8 @@ export default function QuizFunnel() {
     }
     setIsSubmitting(true)
     setCheckoutError('')
+    clarityVirtualPage('/checkout-iniciado')
+    clarityEvent('checkout_iniciado')
     track('InitiateCheckout', { value: TRIAL_PRICE, currency: 'EUR', content_name: 'Pulse30 ' + selectedPlan, content_ids: [selectedPlan], content_type: 'product', num_items: 1 })
     try {
       const res = await startCheckout({
@@ -1621,6 +1644,7 @@ export default function QuizFunnel() {
               unlockedSub={t('scratchUnlockedSub')}
               onReveal={() => {
                 playAppleSuccessChime()
+                clarityEvent('quiz_raspadinha_revelada')
                 setScratchUnlocked(true)
               }}
             />

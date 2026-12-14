@@ -10,6 +10,9 @@ function consentOk() {
 }
 
 let loaded = false
+let pendingEvent = ''
+let pendingTags = {}
+
 export function loadClarity() {
   if (loaded || !CLARITY_ID || typeof window === 'undefined' || window.__semRastreio || !consentOk()) return
   loaded = true
@@ -20,14 +23,42 @@ export function loadClarity() {
     y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y)
   })(window, document, 'clarity', 'script', CLARITY_ID)
   /* eslint-enable */
+  try {
+    for (const [k, v] of Object.entries(pendingTags)) window.clarity('set', k, v)
+    pendingTags = {}
+    if (pendingEvent) { window.clarity('event', pendingEvent); pendingEvent = '' }
+  } catch { /* */ }
 }
 
 export function clarityTag(key, value) {
-  if (!CLARITY_ID || typeof window === 'undefined' || window.__semRastreio || !consentOk()) return
+  if (!CLARITY_ID || typeof window === 'undefined' || window.__semRastreio) return
+  if (!consentOk()) { pendingTags[String(key)] = String(value); return }
   loadClarity()
   try {
     if (typeof window.clarity === 'function') window.clarity('set', String(key), String(value))
   } catch { /* */ }
+}
+
+export function clarityEvent(name) {
+  if (!name || !CLARITY_ID || typeof window === 'undefined' || window.__semRastreio) return
+  if (!consentOk()) { pendingEvent = String(name); return }
+  loadClarity()
+  try {
+    if (typeof window.clarity === 'function') window.clarity('event', String(name))
+  } catch { /* */ }
+}
+
+// Updates pathname via replaceState (preserving search + hash for HashRouter) so Clarity's
+// SPA history hook tracks each funnel step as a discrete virtual page visit.
+export function clarityVirtualPage(path) {
+  if (typeof window === 'undefined' || !path) return
+  const cleanPath = path.startsWith('/') ? path : '/' + path
+  const next = cleanPath + (window.location.search || '') + (window.location.hash || '')
+  if (window.location.pathname + (window.location.search || '') + (window.location.hash || '') !== next) {
+    try {
+      window.history.replaceState(window.history.state, '', next)
+    } catch { /* */ }
+  }
 }
 
 if (CLARITY_ID && consentOk()) loadClarity()
